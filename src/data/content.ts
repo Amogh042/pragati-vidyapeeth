@@ -17,7 +17,7 @@ export const navItems = [
 /* ─── Contact ────────────────────────────────────────────── */
 
 export const contactBlocks = [
-  { label: 'Campus', value: 'No 2116, 2nd Main, 7th Cross, Kalyan Nagar, Dharwad – 580007' },
+  { label: 'Campus', value: 'Plot No. 21, Sadashiv Plaza, 2nd Main Road, Kalyan Nagar, Dharwad – 580007' },
   { label: 'Phone', value: '8183052777 · 9980992152 · 9632433497' },
   { label: 'WhatsApp', value: '8183052777 / 9980992152' },
   { label: 'Director', value: '8892075168' },
@@ -50,8 +50,8 @@ export const privacySections = [
   { heading: 'Changes to This Policy', body: ['We may update this Privacy Policy from time to time. Any changes will be posted on this page with a revised date.'] },
 ];
 
-export const googleMapsUrl = 'https://maps.app.goo.gl/RvYaF9gxAVwbTcC76';
-export const googleMapsEmbed = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3846.0!2d75.0!3d15.4!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTXCsDI0JzAwLjAiTiA3NcKwMDAnMDAuMCJF!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin';
+export const googleMapsUrl = 'https://maps.app.goo.gl/1KfzRrXqxyVNCUkw6';
+export const googleMapsEmbed = 'https://maps.google.com/maps?q=15.4402251,74.9962965&z=17&output=embed';
 
 /* ─── Five Pathways (used in hero + nav) ─────────────────── */
 
