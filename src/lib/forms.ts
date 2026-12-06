@@ -6,7 +6,7 @@
    the setup steps). While it is empty, forms still work and show
    their success message — they simply don't send anywhere yet.
    ─────────────────────────────────────────────────────────── */
-export const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyqmht5iTlhW_BUXg_QZEYr02C4v9Bk-J0-z2kGztYxxUhSnZe7ZOxvf7DI6mU5-74x_Q/exec';
+export const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyd-3WbvtMYy03jlQqq5qtY3R_rU5oxKmDpNQAMKYy1Zyk_syHOM8K7QcuzLlmGPComUA/exec';
 
 export type LeadPayload = {
   source: string;
