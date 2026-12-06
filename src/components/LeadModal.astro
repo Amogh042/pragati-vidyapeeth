@@ -1,0 +1,252 @@
+---
+import { pathwayOptions } from '../data/content';
+---
+
+<div class="lead" id="lead-modal" hidden>
+  <div class="lead__backdrop" data-lead-close></div>
+  <div class="lead__panel" role="dialog" aria-modal="true" aria-labelledby="lead-title" aria-describedby="lead-sub">
+    <button type="button" class="lead__close" aria-label="Close" data-lead-close>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M1 1L17 17M17 1L1 17" stroke="currentColor" stroke-width="1.4" />
+      </svg>
+    </button>
+
+    <div class="lead__body" id="lead-form-body">
+      <p class="eyebrow" style="margin-bottom:20px">Admissions Open</p>
+      <h2 class="lead__title" id="lead-title">Let&rsquo;s help you find the right pathway.</h2>
+      <p class="lead__sub" id="lead-sub">Share a few details and our team will reach out with guidance — no obligation.</p>
+
+      <form class="lead__form" id="lead-form" novalidate>
+        <label class="form-field">
+          <span class="form-label">Name</span>
+          <input type="text" name="name" placeholder="Full name" required autocomplete="name" />
+          <span class="form-error" data-error="name">Please enter a name.</span>
+        </label>
+        <label class="form-field">
+          <span class="form-label">Phone</span>
+          <input type="tel" name="phone" placeholder="+91" required autocomplete="tel" />
+          <span class="form-error" data-error="phone">Please enter a valid phone number.</span>
+        </label>
+        <label class="form-field">
+          <span class="form-label">Interested In</span>
+          <select name="interest">
+            {pathwayOptions.map(opt => <option>{opt}</option>)}
+          </select>
+        </label>
+        <button type="submit" class="btn lead__submit">Request a Call Back</button>
+      </form>
+    </div>
+
+    <div class="lead__success" id="lead-success" hidden>
+      <h2 class="lead__title">Thank you.</h2>
+      <p class="lead__sub">We&rsquo;ve received your details and will get in touch within one working day.</p>
+      <button type="button" class="btn lead__done" data-lead-close>Close</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .lead {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .lead[hidden] {
+    display: none;
+  }
+
+  .lead__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(44, 36, 22, 0.55);
+    animation: leadFade 240ms ease both;
+  }
+
+  .lead__panel {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    background: var(--bg);
+    border: 1px solid var(--divider);
+    padding: 56px 48px 48px;
+    animation: leadRise 320ms ease both;
+  }
+
+  .lead__close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 180ms ease;
+  }
+
+  .lead__close:hover {
+    color: var(--text);
+  }
+
+  .lead__close:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 2px;
+  }
+
+  .lead__title {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0 0 16px;
+  }
+
+  .lead__sub {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin: 0 0 36px;
+    text-wrap: pretty;
+  }
+
+  .lead__form {
+    display: grid;
+    gap: 28px;
+  }
+
+  .lead__submit {
+    margin-top: 8px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .lead__success {
+    text-align: left;
+  }
+
+  .lead__done {
+    margin-top: 32px;
+  }
+
+  @keyframes leadFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes leadRise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 560px) {
+    .lead__panel {
+      padding: 52px 28px 36px;
+    }
+
+    .lead__title {
+      font-size: 27px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lead__backdrop,
+    .lead__panel {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { submitToSheet } from '../lib/forms';
+
+  const STORAGE_KEY = 'pragati_lead_seen';
+  const DELAY_MS = 2500;
+
+  const modal = document.getElementById('lead-modal');
+  if (modal) {
+    const form = document.getElementById('lead-form') as HTMLFormElement | null;
+    const formBody = document.getElementById('lead-form-body');
+    const success = document.getElementById('lead-success');
+
+    let alreadySeen = false;
+    try { alreadySeen = localStorage.getItem(STORAGE_KEY) === '1'; } catch { /* storage blocked */ }
+
+    let lastFocused: HTMLElement | null = null;
+
+    function remember() {
+      try { localStorage.setItem(STORAGE_KEY, '1'); } catch { /* ignore */ }
+    }
+
+    function open() {
+      lastFocused = document.activeElement as HTMLElement;
+      modal!.hidden = false;
+      document.body.style.overflow = 'hidden';
+      const first = modal!.querySelector('input') as HTMLInputElement | null;
+      first?.focus();
+      document.addEventListener('keydown', onKeydown);
+    }
+
+    function close() {
+      modal!.hidden = true;
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKeydown);
+      remember();
+      lastFocused?.focus();
+    }
+
+    function onKeydown(e: KeyboardEvent) {
+      if (e.key === 'Escape') close();
+    }
+
+    modal.querySelectorAll('[data-lead-close]').forEach(el => {
+      el.addEventListener('click', close);
+    });
+
+    function showError(name: string, show: boolean) {
+      const el = form?.querySelector(`[data-error="${name}"]`);
+      el?.classList.toggle('visible', show);
+    }
+
+    function validPhone(v: string) {
+      return /^(\+?\d{1,3})?[\s-]?\d{10}$/.test(v.replace(/[\s()-]/g, m => (m === ' ' ? '' : m)).replace(/[()-]/g, ''));
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      let valid = true;
+
+      const name = (data.get('name') as string || '').trim();
+      if (!name) { showError('name', true); valid = false; } else { showError('name', false); }
+
+      const phone = (data.get('phone') as string || '').trim();
+      if (!validPhone(phone)) { showError('phone', true); valid = false; } else { showError('phone', false); }
+
+      if (!valid) return;
+
+      submitToSheet({
+        source: 'Pop-up',
+        name,
+        phone,
+        interest: (data.get('interest') as string) || '',
+      });
+
+      remember();
+      if (formBody) formBody.hidden = true;
+      if (success) success.hidden = false;
+    });
+
+    if (!alreadySeen) {
+      window.setTimeout(open, DELAY_MS);
+    }
+  }
+</script>

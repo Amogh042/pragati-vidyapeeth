@@ -1,0 +1,501 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { steps, contactBlocks, pathwayOptions, admissionsFaqs } from '../data/content';
+---
+
+<Layout title="Admissions — Pragati Vidyapeeth" activePage="/admissions">
+  <main>
+    <!-- Hero -->
+    <section class="divider-bottom">
+      <div class="container" style="padding-top:130px;padding-bottom:100px">
+        <p class="eyebrow" style="margin-bottom:28px">Admissions</p>
+        <h1 class="adm-hero__h1">Five steps, and<br />a conversation.</h1>
+        <p class="adm-hero__sub">Every learning journey begins with a simple step. Explore the process, connect with our team and find the right pathway for you or your child.</p>
+      </div>
+    </section>
+
+    <!-- Process Steps -->
+    <section>
+      <div class="container" style="padding-top:110px;padding-bottom:110px">
+        <div class="adm-steps">
+          {steps.map(s => (
+            <div class="adm-step">
+              <p class="adm-step__num">{s.n}</p>
+              <h3 class="adm-step__title">{s.title}</h3>
+              <p class="adm-step__body">{s.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Enquiry Form + Sidebar -->
+    <section class="adm-enquiry">
+      <div class="adm-enquiry__inner container">
+        <div>
+          <h2 class="adm-enquiry__h2">Enquiry</h2>
+          <p class="adm-enquiry__sub">A reply from an admissions counsellor within one working day.</p>
+
+          <form class="adm-form" id="admissions-form" novalidate>
+            <div class="adm-form__grid">
+              <label class="form-field">
+                <span class="form-label">Parent / Student Name</span>
+                <input type="text" name="name" placeholder="Full name" required />
+                <span class="form-error" data-error="name">Please enter a name.</span>
+              </label>
+              <label class="form-field">
+                <span class="form-label">Phone</span>
+                <input type="tel" name="phone" placeholder="+91" />
+                <span class="form-error" data-error="phone">Please enter a valid phone number.</span>
+              </label>
+              <label class="form-field">
+                <span class="form-label">Email</span>
+                <input type="email" name="email" placeholder="name@email.com" />
+                <span class="form-error" data-error="email">Please enter a valid email.</span>
+              </label>
+              <label class="form-field">
+                <span class="form-label">Pathway of Interest</span>
+                <select name="pathway">
+                  {pathwayOptions.map(opt => (
+                    <option>{opt}</option>
+                  ))}
+                </select>
+              </label>
+              <label class="form-field">
+                <span class="form-label">Student's Current Class / Age</span>
+                <input type="text" name="class" placeholder="e.g. Class 8, Age 4" />
+              </label>
+              <label class="form-field">
+                <span class="form-label">Preferred Contact Method</span>
+                <select name="contact-method">
+                  <option>Phone Call</option>
+                  <option>WhatsApp</option>
+                  <option>Email</option>
+                </select>
+              </label>
+              <label class="form-field" style="grid-column:1/-1">
+                <span class="form-label">What would you like to know?</span>
+                <textarea name="message" rows="3" placeholder="Tell us about your requirements or any questions you have"></textarea>
+              </label>
+            </div>
+            <button type="submit" class="btn" style="margin-top:56px">Send Enquiry</button>
+          </form>
+
+          <div class="adm-success" id="admissions-success" style="display:none">
+            <h3 class="adm-success__title">Thank you for your enquiry.</h3>
+            <p class="adm-success__body">An admissions counsellor will reply within one working day.</p>
+          </div>
+        </div>
+
+        <aside class="adm-sidebar">
+          <p class="adm-sidebar__heading">Admissions Desk</p>
+          {contactBlocks.map(b => (
+            <div class="adm-sidebar__block">
+              <p class="adm-sidebar__label">{b.label}</p>
+              <p class="adm-sidebar__value">{b.value}</p>
+            </div>
+          ))}
+        </aside>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="adm-faq divider-top">
+      <div style="max-width:var(--max-w-narrow);margin:0 auto;padding:110px var(--pad-x)">
+        <p class="eyebrow" style="margin-bottom:28px">Common Questions</p>
+        <h2 class="adm-faq__h2">Frequently Asked Questions</h2>
+        {admissionsFaqs.map((f, i) => (
+          <div class="accordion divider-top" data-accordion="admfaq" data-index={i}>
+            <button class="accordion__header" aria-expanded="false">
+              <h3 class="accordion__question">{f.q}</h3>
+              <span class="accordion__sign">+</span>
+            </button>
+            <div class="accordion__body" style="display:none">
+              <p class="accordion__answer">{f.a}</p>
+            </div>
+          </div>
+        ))}
+        <div class="divider-top"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container" style="padding-top:140px;padding-bottom:140px;text-align:center">
+        <p class="eyebrow" style="color:var(--accent-warm);margin-bottom:32px">Get in Touch</p>
+        <h2 class="adm-cta__h2">Still Have Questions?</h2>
+        <p class="adm-cta__body">Our admissions team is ready to help you find the right pathway. Call, WhatsApp or visit the campus.</p>
+        <a href="/contact" class="btn btn--dark">Contact Us</a>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .adm-hero__h1 {
+    font-family: var(--font-serif);
+    font-size: 82px;
+    margin: 0;
+    letter-spacing: -0.02em;
+    line-height: 1.03;
+  }
+
+  .adm-hero__sub {
+    font-size: 21px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 34px 0 0;
+  }
+
+  /* Steps */
+  .adm-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--divider);
+    border-top: 1px solid var(--divider);
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .adm-step {
+    background: var(--bg);
+    padding: 46px 32px 52px;
+    transition: background 180ms ease;
+  }
+
+  .adm-step:hover {
+    background: var(--bg-alt);
+  }
+
+  .adm-step__num {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    color: var(--accent-warm);
+    margin: 0 0 26px;
+  }
+
+  .adm-step__title {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    margin: 0 0 14px;
+  }
+
+  .adm-step__body {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Enquiry */
+  .adm-enquiry {
+    background: var(--bg-alt);
+  }
+
+  .adm-enquiry__inner {
+    padding-top: 120px;
+    padding-bottom: 120px;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 100px;
+    align-items: start;
+  }
+
+  .adm-enquiry__h2 {
+    font-family: var(--font-serif);
+    font-size: 46px;
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .adm-enquiry__sub {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin: 0 0 56px;
+    max-width: 520px;
+  }
+
+  .adm-form__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px 48px;
+  }
+
+  /* Sidebar */
+  .adm-sidebar {
+    border-left: 1px solid var(--divider);
+    padding-left: 56px;
+  }
+
+  .adm-sidebar__heading {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-brown);
+    margin: 0 0 30px;
+  }
+
+  .adm-sidebar__block {
+    margin-bottom: 38px;
+  }
+
+  .adm-sidebar__label {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-brown);
+    margin: 0 0 10px;
+  }
+
+  .adm-sidebar__value {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  /* Success */
+  .adm-success__title {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    margin: 0 0 16px;
+  }
+
+  .adm-success__body {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* FAQ */
+  .adm-faq__h2 {
+    font-family: var(--font-serif);
+    font-size: 46px;
+    margin: 0 0 48px;
+    letter-spacing: -0.01em;
+  }
+
+  .accordion__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 32px;
+    padding: 30px 0;
+    cursor: pointer;
+    width: 100%;
+    background: none;
+    border: none;
+    font-family: inherit;
+    color: inherit;
+    text-align: left;
+  }
+
+  .accordion__header:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 2px;
+  }
+
+  .accordion__question {
+    font-family: var(--font-serif);
+    font-size: 25px;
+    margin: 0;
+  }
+
+  .accordion__sign {
+    font-size: 22px;
+    color: var(--accent-brown);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .accordion__answer {
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin: 0 0 32px;
+    max-width: 760px;
+  }
+
+  /* CTA */
+  .adm-cta__h2 {
+    font-family: var(--font-serif);
+    font-size: 60px;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+
+  .adm-cta__body {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--text-on-dark);
+    max-width: 520px;
+    margin: 28px auto 50px;
+  }
+
+  @media (max-width: 1200px) {
+    .adm-hero__h1 {
+      font-size: 64px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .adm-hero__h1 {
+      font-size: 44px;
+    }
+
+    .adm-steps {
+      grid-template-columns: 1fr;
+      border-left: none;
+      border-right: none;
+    }
+
+    .adm-enquiry__inner {
+      grid-template-columns: 1fr;
+      gap: 64px;
+    }
+
+    .adm-sidebar {
+      border-left: none;
+      padding-left: 0;
+      border-top: 1px solid var(--divider);
+      padding-top: 48px;
+    }
+
+    .adm-form__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .adm-enquiry__h2 {
+      font-size: 32px;
+    }
+
+    .adm-step__title {
+      font-size: 22px;
+    }
+
+    .adm-faq__h2 {
+      font-size: 32px;
+    }
+
+    .adm-cta__h2 {
+      font-size: 40px;
+    }
+
+    .accordion__question {
+      font-size: 20px;
+    }
+  }
+</style>
+
+<script>
+  import { submitToSheet } from '../lib/forms';
+
+  // Enquiry form
+  const form = document.getElementById('admissions-form') as HTMLFormElement;
+  const success = document.getElementById('admissions-success') as HTMLElement;
+
+  function validatePhone(val: string): boolean {
+    const cleaned = val.replace(/[\s\-\(\)]/g, '');
+    return /^(\+91)?\d{10}$/.test(cleaned);
+  }
+
+  function validateEmail(val: string): boolean {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+  }
+
+  function showError(name: string, show: boolean) {
+    const el = form?.querySelector(`[data-error="${name}"]`) as HTMLElement;
+    if (el) el.classList.toggle('visible', show);
+  }
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+    const data = new FormData(form);
+
+    const name = (data.get('name') as string || '').trim();
+    if (!name) { showError('name', true); valid = false; } else { showError('name', false); }
+
+    const phone = (data.get('phone') as string || '').trim();
+    const email = (data.get('email') as string || '').trim();
+
+    if (!phone && !email) {
+      showError('phone', true);
+      showError('email', true);
+      valid = false;
+    } else {
+      if (phone && !validatePhone(phone)) {
+        showError('phone', true); valid = false;
+      } else {
+        showError('phone', false);
+      }
+      if (email && !validateEmail(email)) {
+        showError('email', true); valid = false;
+      } else {
+        showError('email', false);
+      }
+    }
+
+    if (valid) {
+      submitToSheet({
+        source: 'Admissions Enquiry',
+        name,
+        phone,
+        email,
+        interest: (data.get('pathway') as string) || '',
+        classAge: (data.get('class') as string) || '',
+        contactMethod: (data.get('contact-method') as string) || '',
+        message: (data.get('message') as string) || '',
+      });
+      form.style.display = 'none';
+      success.style.display = 'block';
+    }
+  });
+
+  // FAQ accordion
+  function setupAccordions() {
+    const groups = new Map<string, HTMLElement[]>();
+
+    document.querySelectorAll('[data-accordion]').forEach(el => {
+      const group = el.getAttribute('data-accordion')!;
+      if (!groups.has(group)) groups.set(group, []);
+      groups.get(group)!.push(el as HTMLElement);
+    });
+
+    groups.forEach((items) => {
+      items.forEach((item) => {
+        const btn = item.querySelector('.accordion__header') as HTMLButtonElement;
+        const body = item.querySelector('.accordion__body') as HTMLElement;
+        const sign = item.querySelector('.accordion__sign') as HTMLElement;
+
+        btn?.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+          if (isOpen) {
+            btn.setAttribute('aria-expanded', 'false');
+            body.style.display = 'none';
+            sign.textContent = '+';
+          } else {
+            items.forEach(other => {
+              const otherBtn = other.querySelector('.accordion__header') as HTMLButtonElement;
+              const otherBody = other.querySelector('.accordion__body') as HTMLElement;
+              const otherSign = other.querySelector('.accordion__sign') as HTMLElement;
+              if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+              if (otherBody) otherBody.style.display = 'none';
+              if (otherSign) otherSign.textContent = '+';
+            });
+
+            btn.setAttribute('aria-expanded', 'true');
+            body.style.display = 'block';
+            sign.textContent = '–';
+          }
+        });
+      });
+    });
+  }
+
+  setupAccordions();
+</script>

@@ -1,0 +1,492 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import { programData } from '../../data/content';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return Object.keys(programData).map(slug => ({
+    params: { slug },
+    props: { slug },
+  }));
+};
+
+const { slug } = Astro.props;
+const p = programData[slug];
+---
+
+<Layout title={`${p.title} — Pragati Vidyapeeth`} activePage={`/programs/${slug}`}>
+  <main>
+    <!-- Hero -->
+    <section class="pg-hero divider-bottom">
+      <div class="container" style="padding-top:130px;padding-bottom:100px">
+        <p class="eyebrow" style="margin-bottom:28px">Pathway {p.pathway}</p>
+        <h1 class="pg-hero__h1">{p.title}</h1>
+        <p class="pg-hero__sub">{p.heroSub}</p>
+        <div class="pg-hero__stats">
+          {p.stats.map(s => (
+            <div>
+              <p class="pg-hero__stat-fig" set:html={s.fig.replace(/%/, '<span style="color:var(--accent-warm)">%</span>')} />
+              <p class="pg-hero__stat-label">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section>
+      <div class="pg-intro container">
+        <p class="pg-intro__text">{p.intro}</p>
+      </div>
+    </section>
+
+    <!-- Who It's For -->
+    <section class="divider-top">
+      <div class="pg-who container">
+        <h2 class="pg-who__h2">Who It&rsquo;s For</h2>
+        <div>
+          {p.whoFor.map(w => (
+            <p class="pg-who__item">
+              <span style="color:var(--accent-warm)">&mdash;</span>
+              <span>{w}</span>
+            </p>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Objectives -->
+    <section class="pg-objectives">
+      <div class="container" style="padding-top:120px;padding-bottom:120px">
+        <h2 class="pg-section-h2" style="margin-bottom:64px">Objectives</h2>
+        <div class="pg-objectives__grid">
+          {p.objectives.map(o => (
+            <div class="pg-objectives__item">
+              <span class="pg-objectives__num">{o.n}</span>
+              <p class="pg-objectives__text">{o.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features -->
+    <section>
+      <div class="container" style="padding-top:120px;padding-bottom:120px">
+        <h2 class="pg-section-h2" style="margin-bottom:60px">Key Features</h2>
+        <div class="pg-features hairline-grid">
+          {p.features.map(f => (
+            <div class="pg-features__cell">
+              <h3 class="pg-features__title">{f.title}</h3>
+              <p class="pg-features__body">{f.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum Accordion -->
+    <section class="divider-top">
+      <div style="max-width:var(--max-w-narrow);margin:0 auto;padding:110px var(--pad-x)">
+        <h2 class="pg-section-h2" style="margin-bottom:48px">Curriculum</h2>
+        {p.curriculum.map((c, i) => (
+          <div class="accordion divider-top" data-accordion="curriculum" data-index={i}>
+            <button class="accordion__header" aria-expanded={i === 0 ? 'true' : 'false'}>
+              <div class="accordion__left">
+                <span class="accordion__term">{c.term}</span>
+                <h3 class="accordion__title">{c.title}</h3>
+              </div>
+              <span class="accordion__sign">{i === 0 ? '–' : '+'}</span>
+            </button>
+            <div class="accordion__body" style={i === 0 ? '' : 'display:none'}>
+              <p class="accordion__text">{c.body}</p>
+            </div>
+          </div>
+        ))}
+        <div class="divider-top"></div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="pg-faq">
+      <div style="max-width:var(--max-w-narrow);margin:0 auto;padding:110px var(--pad-x)">
+        <h2 class="pg-section-h2" style="margin-bottom:48px">Questions</h2>
+        {p.faqs.map((f, i) => (
+          <div class="accordion divider-top" data-accordion="faq" data-index={i}>
+            <button class="accordion__header" aria-expanded="false">
+              <h3 class="accordion__question">{f.q}</h3>
+              <span class="accordion__sign">+</span>
+            </button>
+            <div class="accordion__body" style="display:none">
+              <p class="accordion__answer">{f.a}</p>
+            </div>
+          </div>
+        ))}
+        <div class="divider-top"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container" style="padding-top:140px;padding-bottom:140px;text-align:center">
+        <p class="eyebrow" style="color:var(--accent-warm);margin-bottom:32px">{p.ctaEyebrow}</p>
+        <h2 class="pg-cta__h2">{p.ctaHeading}</h2>
+        <p class="pg-cta__body">{p.ctaBody}</p>
+        <a href="/admissions" class="btn btn--dark">Apply for Admission</a>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .pg-hero {
+    background: var(--bg-alt);
+  }
+
+  .pg-hero__h1 {
+    font-family: var(--font-serif);
+    font-size: 82px;
+    margin: 0;
+    letter-spacing: -0.02em;
+    line-height: 1.03;
+  }
+
+  .pg-hero__sub {
+    font-size: 21px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 34px 0 0;
+  }
+
+  .pg-hero__stats {
+    display: flex;
+    gap: 76px;
+    margin-top: 70px;
+    padding-top: 34px;
+    border-top: 1px solid var(--divider);
+  }
+
+  .pg-hero__stat-fig {
+    font-family: var(--font-serif);
+    font-size: 52px;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .pg-hero__stat-label {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-brown);
+    margin: 10px 0 0;
+  }
+
+  /* Intro */
+  .pg-intro {
+    max-width: var(--max-w-prose);
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+
+  .pg-intro__text {
+    font-size: 24px;
+    line-height: 1.8;
+    color: var(--text);
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  /* Who */
+  .pg-who {
+    padding-top: 110px;
+    padding-bottom: 110px;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 80px;
+  }
+
+  .pg-who__h2 {
+    font-family: var(--font-serif);
+    font-size: 40px;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .pg-who__item {
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin: 0 0 22px;
+    display: flex;
+    gap: 20px;
+  }
+
+  /* Objectives */
+  .pg-objectives {
+    background: var(--bg-alt);
+  }
+
+  .pg-section-h2 {
+    font-family: var(--font-serif);
+    font-size: 46px;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .pg-objectives__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px 88px;
+  }
+
+  .pg-objectives__item {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .pg-objectives__num {
+    font-family: var(--font-serif);
+    font-size: 56px;
+    color: var(--accent-warm);
+    line-height: 0.9;
+  }
+
+  .pg-objectives__text {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin: 0;
+    padding-top: 8px;
+  }
+
+  /* Features */
+  .pg-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+  }
+
+  .pg-features__cell {
+    padding: 48px 44px;
+  }
+
+  .pg-features__title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    margin: 0 0 14px;
+  }
+
+  .pg-features__body {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Accordion */
+  .accordion__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 32px;
+    padding: 30px 0;
+    cursor: pointer;
+    width: 100%;
+    background: none;
+    border: none;
+    font-family: inherit;
+    color: inherit;
+    text-align: left;
+  }
+
+  .accordion__header:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 2px;
+  }
+
+  .accordion__left {
+    display: flex;
+    gap: 28px;
+    align-items: baseline;
+  }
+
+  .accordion__term {
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-brown);
+  }
+
+  .accordion__title {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    margin: 0;
+  }
+
+  .accordion__question {
+    font-family: var(--font-serif);
+    font-size: 25px;
+    margin: 0;
+  }
+
+  .accordion__sign {
+    font-size: 22px;
+    color: var(--accent-brown);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .accordion__text {
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin: 0 0 34px;
+    max-width: 720px;
+    padding-left: 104px;
+  }
+
+  .accordion__answer {
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin: 0 0 32px;
+    max-width: 760px;
+  }
+
+  /* FAQ */
+  .pg-faq {
+    background: var(--bg-alt);
+  }
+
+  /* CTA */
+  .pg-cta__h2 {
+    font-family: var(--font-serif);
+    font-size: 60px;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+
+  .pg-cta__body {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--text-on-dark);
+    max-width: 520px;
+    margin: 28px auto 50px;
+  }
+
+  @media (max-width: 1200px) {
+    .pg-hero__h1 {
+      font-size: 64px;
+    }
+
+    .pg-hero__stat-fig {
+      font-size: 40px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .pg-hero__h1 {
+      font-size: 44px;
+    }
+
+    .pg-hero__stats {
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .pg-intro__text {
+      font-size: 18px;
+    }
+
+    .pg-who {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .pg-who__h2 {
+      font-size: 32px;
+    }
+
+    .pg-objectives__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-features {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-section-h2 {
+      font-size: 32px;
+    }
+
+    .accordion__text {
+      padding-left: 0;
+    }
+
+    .accordion__left {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pg-cta__h2 {
+      font-size: 40px;
+    }
+
+    .accordion__title {
+      font-size: 22px;
+    }
+
+    .accordion__question {
+      font-size: 20px;
+    }
+  }
+</style>
+
+<script>
+  function setupAccordions() {
+    const groups = new Map<string, HTMLElement[]>();
+
+    document.querySelectorAll('[data-accordion]').forEach(el => {
+      const group = el.getAttribute('data-accordion')!;
+      if (!groups.has(group)) groups.set(group, []);
+      groups.get(group)!.push(el as HTMLElement);
+    });
+
+    groups.forEach((items) => {
+      items.forEach((item) => {
+        const btn = item.querySelector('.accordion__header') as HTMLButtonElement;
+        const body = item.querySelector('.accordion__body') as HTMLElement;
+        const sign = item.querySelector('.accordion__sign') as HTMLElement;
+
+        btn?.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+          if (isOpen) {
+            btn.setAttribute('aria-expanded', 'false');
+            body.style.display = 'none';
+            sign.textContent = '+';
+          } else {
+            items.forEach(other => {
+              const otherBtn = other.querySelector('.accordion__header') as HTMLButtonElement;
+              const otherBody = other.querySelector('.accordion__body') as HTMLElement;
+              const otherSign = other.querySelector('.accordion__sign') as HTMLElement;
+              if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+              if (otherBody) otherBody.style.display = 'none';
+              if (otherSign) otherSign.textContent = '+';
+            });
+
+            btn.setAttribute('aria-expanded', 'true');
+            body.style.display = 'block';
+            sign.textContent = '–';
+          }
+        });
+      });
+    });
+  }
+
+  setupAccordions();
+</script>

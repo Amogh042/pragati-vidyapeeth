@@ -1,0 +1,225 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import { programCards } from '../../data/content';
+import { getProgramImage } from '../../lib/media';
+---
+
+<Layout title="Programs — Pragati Vidyapeeth" activePage="/programs">
+  <main>
+    <!-- Hero -->
+    <section class="divider-bottom">
+      <div class="container" style="padding-top:140px;padding-bottom:110px">
+        <p class="eyebrow" style="margin-bottom:28px">Programs</p>
+        <h1 class="prog-hero__h1">Five Pathways.<br /><span style="font-style:italic">One Purpose.</span></h1>
+        <p class="prog-hero__sub">Each pathway is run by its own faculty and its own calendar — and shares one admissions desk, one campus, one standard.</p>
+      </div>
+    </section>
+
+    <!-- Program Blocks -->
+    {programCards.map((c, i) => (
+      <section class="divider-bottom" style={`background:${i % 2 ? '#F0EAE0' : '#FAF7F2'}`}>
+        <div class:list={['prog-block container', { 'prog-block--reverse': i % 2 === 1 }]}>
+          <div class="prog-block__text">
+            <span class="prog-block__num">{c.num}</span>
+            <h2 class="prog-block__name">{c.name}</h2>
+            <p class="prog-block__desc">{c.desc}</p>
+            <div class="prog-block__meta">
+              <div>
+                <p class="prog-block__meta-label">Ages</p>
+                <p class="prog-block__meta-value">{c.ages}</p>
+              </div>
+              <div>
+                <p class="prog-block__meta-label">Format</p>
+                <p class="prog-block__meta-value">{c.format}</p>
+              </div>
+            </div>
+            <a href={`/programs/${c.slug}`} class="text-link" style="margin-top:42px">Learn More &nbsp;&rarr;</a>
+          </div>
+          <div class="prog-block__image">
+            {getProgramImage(c.slug) ? (
+              <Image class="prog-block__img" src={getProgramImage(c.slug)!} alt={c.name} widths={[480, 640, 960]} sizes="(max-width: 900px) 100vw, 50vw" loading="lazy" />
+            ) : (
+              <div class="image-placeholder">
+                <span>{c.name}</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    ))}
+  </main>
+</Layout>
+
+<style>
+  .prog-hero__h1 {
+    font-family: var(--font-serif);
+    font-size: 88px;
+    margin: 0;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+
+  .prog-hero__sub {
+    font-size: 20px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 38px 0 0;
+    text-wrap: pretty;
+  }
+
+  .prog-block {
+    padding-top: 110px;
+    padding-bottom: 110px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 88px;
+    align-items: stretch;
+  }
+
+  .prog-block--reverse .prog-block__text {
+    order: 2;
+  }
+
+  .prog-block--reverse .prog-block__image {
+    order: 1;
+  }
+
+  .prog-block__num {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    color: var(--accent-warm);
+  }
+
+  .prog-block__name {
+    font-family: var(--font-serif);
+    font-size: 52px;
+    margin: 16px 0 0;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+
+  .prog-block__desc {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin: 26px 0 0;
+    max-width: 460px;
+    text-wrap: pretty;
+  }
+
+  .prog-block__meta {
+    display: flex;
+    gap: 36px;
+    margin: 38px 0 0;
+    padding-top: 26px;
+    border-top: 1px solid var(--divider);
+    max-width: 460px;
+  }
+
+  .prog-block__meta-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-brown);
+    margin: 0 0 8px;
+  }
+
+  .prog-block__meta-value {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    margin: 0;
+  }
+
+  .prog-block__image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .prog-block__img {
+    width: 100%;
+    height: 100%;
+    max-height: 460px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .image-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-image);
+    border: 1px solid var(--divider-soft);
+    color: var(--placeholder-text);
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 24px;
+  }
+
+  @media (max-width: 1200px) {
+    .prog-hero__h1 {
+      font-size: 64px;
+    }
+
+    .prog-block__name {
+      font-size: 38px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .prog-hero__h1 {
+      font-size: 44px;
+    }
+
+    .prog-block {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+
+    .prog-block--reverse .prog-block__text {
+      order: 2;
+    }
+
+    .prog-block--reverse .prog-block__image {
+      order: 1;
+    }
+
+    .prog-block__image {
+      height: auto;
+      min-height: 0;
+      order: 1 !important;
+    }
+
+    .prog-block__img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 320px;
+    }
+
+    .image-placeholder {
+      min-height: 300px;
+    }
+
+    .prog-block__text {
+      order: 2 !important;
+    }
+
+    .prog-block__name {
+      font-size: 32px;
+    }
+  }
+</style>

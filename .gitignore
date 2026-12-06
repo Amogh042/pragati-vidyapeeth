@@ -1,0 +1,24 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# generated logos (rebuilt from originals on every build)
+src/assets/media/_generated/
+
+# os / editor
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# env
+.env
+.env.*
+!.env.example
+
+# not part of the website (local reference only)
+design_handoff_pragati_vidyapeeth/
+Pragati_Vidyapeeth_Content_Questionnaire.pdf

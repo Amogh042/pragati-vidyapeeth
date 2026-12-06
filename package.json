@@ -1,0 +1,16 @@
+{
+  "name": "pragati-vidyapeeth",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "logos": "node scripts/process-logos.mjs",
+    "predev": "npm run logos",
+    "dev": "astro dev",
+    "prebuild": "npm run logos",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.8.0"
+  }
+}

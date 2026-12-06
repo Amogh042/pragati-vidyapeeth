@@ -1,0 +1,166 @@
+---
+import { navItems } from '../data/content';
+
+interface Props {
+  activePage?: string;
+}
+
+const { activePage = '' } = Astro.props;
+---
+
+<header class="header">
+  <div class="header__inner">
+    <a href="/" class="header__brand">
+      <span class="header__wordmark">Pragati Vidyapeeth</span>
+      <span class="header__est">Est. 2013</span>
+    </a>
+    <button class="header__toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="header__nav" role="navigation">
+      {navItems.map(item => (
+        <a
+          href={item.href}
+          class:list={['header__link', { 'header__link--active': activePage === item.href }]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(250, 247, 242, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--divider-soft);
+  }
+
+  .header__inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 22px var(--pad-x);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .header__brand {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+
+  .header__brand:hover {
+    color: var(--text);
+  }
+
+  .header__wordmark {
+    font-family: var(--font-serif);
+    font-size: 23px;
+    letter-spacing: 0.01em;
+  }
+
+  .header__est {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-brown);
+  }
+
+  .header__toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .header__toggle span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--text);
+    transition: transform 180ms ease, opacity 180ms ease;
+  }
+
+  .header__nav {
+    display: flex;
+    gap: 38px;
+    align-items: baseline;
+  }
+
+  .header__link {
+    font-size: 13.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-bottom: 3px;
+    border-bottom: 1px solid transparent;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 180ms ease, border-color 180ms ease;
+  }
+
+  .header__link:hover {
+    color: var(--accent-green);
+  }
+
+  .header__link--active {
+    color: var(--accent-green);
+    border-bottom-color: var(--accent-green);
+  }
+
+  @media (max-width: 900px) {
+    .header__toggle {
+      display: flex;
+    }
+
+    .header__nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(250, 247, 242, 0.98);
+      backdrop-filter: blur(8px);
+      flex-direction: column;
+      gap: 0;
+      padding: 16px var(--pad-x) 24px;
+      border-bottom: 1px solid var(--divider-soft);
+    }
+
+    .header__nav.open {
+      display: flex;
+    }
+
+    .header__link {
+      padding: 12px 0;
+      border-bottom: none;
+    }
+
+    .header__inner {
+      position: relative;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector('.header__toggle');
+  const nav = document.querySelector('.header__nav');
+  toggle?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(!!open));
+  });
+</script>

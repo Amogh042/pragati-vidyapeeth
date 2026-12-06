@@ -1,0 +1,870 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import {
+  aboutHero,
+  aboutStory,
+  aboutVision,
+  aboutMission,
+  aboutPhilosophy,
+  aboutDifferentiators,
+  milestones,
+  director,
+  aboutValues,
+} from '../data/content';
+import { getImage } from '../lib/media';
+
+const directorImage = getImage('director');
+---
+
+<Layout title="About — Pragati Vidyapeeth" activePage="/about">
+  <main>
+
+    <!-- ① Hero -->
+    <section class="about-hero divider-bottom">
+      <div class="about-hero__blob"></div>
+      <div class="about-hero__circle"></div>
+      <div class="about-hero__content container">
+        <p class="eyebrow" style="margin-bottom:28px">About Pragati Vidyapeeth</p>
+        <h1 class="about-hero__h1">{aboutHero.heading}</h1>
+        <p class="about-hero__sub">{aboutHero.body}</p>
+      </div>
+    </section>
+
+    <!-- ② Our Story -->
+    <section>
+      <div class="story container">
+        <div class="story__left">
+          <p class="eyebrow" style="margin-bottom:26px">Our Story</p>
+          <h2 class="story__heading">{aboutStory.heading}</h2>
+        </div>
+        <div class="story__right">
+          {aboutStory.paragraphs.map(p => (
+            <p class="story__para">{p}</p>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ Vision & Mission -->
+    <section class="vm-section divider-top">
+      <div class="vm container">
+        <div class="vm__col vm__col--left">
+          <p class="eyebrow" style="margin-bottom:28px">Our Vision</p>
+          <h2 class="vm__h2">Our Vision</h2>
+          <p class="vm__body">{aboutVision}</p>
+        </div>
+        <div class="vm__col vm__col--right">
+          <p class="eyebrow" style="margin-bottom:28px">Our Mission</p>
+          <h2 class="vm__h2">We Strive To</h2>
+          <ul class="mission-list">
+            {aboutMission.map(item => (
+              <li class="mission-list__item">{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ Educational Philosophy -->
+    <section class="philosophy-section">
+      <div class="container" style="padding-top:120px;padding-bottom:120px">
+        <p class="eyebrow" style="margin-bottom:26px;text-align:center">Our Educational Philosophy</p>
+        <h2 class="philosophy__heading">{aboutPhilosophy.heading}</h2>
+        <p class="philosophy__intro">{aboutPhilosophy.body}</p>
+        <div class="philosophy-pillars">
+          {aboutPhilosophy.pillars.map(pillar => (
+            <div class="philosophy-pillar">
+              <h3 class="philosophy-pillar__title">{pillar.title}</h3>
+              <p class="philosophy-pillar__body">{pillar.body}</p>
+            </div>
+          ))}
+        </div>
+        <p class="philosophy__tagline">Learning &nbsp;&bull;&nbsp; Growing &nbsp;&bull;&nbsp; Achieving</p>
+      </div>
+    </section>
+
+    <!-- ⑤ Our Approach -->
+    <section class="approach-about divider-top">
+      <div class="approach-about__inner container">
+        <div class="approach-about__left">
+          <p class="eyebrow" style="margin-bottom:26px">Our Approach</p>
+          <h2 class="approach-about__heading">Learning Beyond the Textbook</h2>
+        </div>
+        <div class="approach-about__right">
+          <p class="approach-about__body">Our approach brings together academic knowledge, experiential learning, technology and individual guidance.</p>
+          <p class="approach-about__body">We encourage learners to move beyond simply memorising information and instead develop the ability to understand concepts, solve problems, communicate effectively and apply knowledge in real situations.</p>
+          <p class="approach-about__body">Whether it is a child's first learning experience, a student's academic journey or preparation for a competitive examination, our focus remains on creating purposeful and engaging learning experiences.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑥ What Makes Us Different -->
+    <section class="diff-section">
+      <div class="container" style="padding-top:120px;padding-bottom:120px">
+        <p class="eyebrow" style="margin-bottom:26px;text-align:center">What Makes Us Different</p>
+        <h2 class="diff__heading">One Ecosystem. Multiple Learning Pathways.</h2>
+        <div class="diff-grid hairline-grid">
+          {aboutDifferentiators.map(item => (
+            <div class="diff-card">
+              <h3 class="diff-card__title">{item.title}</h3>
+              <p class="diff-card__body">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑦ Journey Timeline -->
+    <section class="journey">
+      <div class="container" style="padding-top:130px;padding-bottom:130px">
+        <h2 class="journey__h2">The Pragati Journey</h2>
+        <ol class="journey__list">
+          {milestones.map(m => (
+            <li class="journey__row">
+              <span class="journey__node" aria-hidden="true"></span>
+              <div>
+                <h3 class="journey__title">{m.title}</h3>
+                <p class="journey__body">{m.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ⑧ Director's Profile -->
+    <section class="director-section">
+      <div class="director__inner container">
+        <div class="director__image">
+          {directorImage ? (
+            <Image class="director__photo" src={directorImage} alt={`${director.name} — ${director.role}`} widths={[400, 600, 800, 1200]} sizes="(max-width: 900px) 100vw, 450px" loading="lazy" />
+          ) : (
+            <div class="director__image-placeholder">
+              <span>Director Photo</span>
+            </div>
+          )}
+        </div>
+        <div class="director__text">
+          <p class="eyebrow" style="margin-bottom:26px">Leadership</p>
+          <h2 class="director__name">{director.name}</h2>
+          <p class="director__role">{director.role}</p>
+          <p class="director__quals">{director.qualifications}</p>
+          {director.bio.map(para => (
+            <p class="director__bio">{para}</p>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑨ Our Values -->
+    <section class="values-section divider-top">
+      <div class="container" style="padding-top:120px;padding-bottom:120px">
+        <p class="eyebrow" style="margin-bottom:26px;text-align:center">Our Values</p>
+        <h2 class="values__heading">What We Stand For</h2>
+        <div class="values-grid hairline-grid">
+          {aboutValues.map(v => (
+            <div class="values-card">
+              <h3 class="values-card__title">{v.title}</h3>
+              <p class="values-card__body">{v.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑩ Commitment -->
+    <section class="commitment-section">
+      <div class="commitment__inner container">
+        <h2 class="commitment__heading">Committed to Every Stage of the Learning Journey</h2>
+        <p class="commitment__body">From a child's first classroom experience to a student's pursuit of academic and competitive goals, every stage presents an opportunity to learn and grow. Pragati Vidyapeeth is committed to continuously evolving with the needs of learners, parents and society while preserving the fundamentals that make education meaningful.</p>
+        <p class="commitment__pillars">Strong Foundations &nbsp;&bull;&nbsp; Good Guidance &nbsp;&bull;&nbsp; Meaningful Learning &nbsp;&bull;&nbsp; Future Readiness</p>
+      </div>
+    </section>
+
+    <!-- ⑪ CTA -->
+    <section class="cta-section">
+      <div class="container" style="padding-top:130px;padding-bottom:130px;text-align:center">
+        <p class="eyebrow" style="color:var(--accent-warm);margin-bottom:34px">Join Us</p>
+        <h2 class="cta__h2">Be a Part of the Pragati Journey</h2>
+        <p class="cta__body">Whether you are a parent seeking the right foundation for your child, a student preparing for academic or competitive success, or a learner looking to develop future-ready skills — Pragati Vidyapeeth welcomes you.</p>
+        <div class="cta__buttons">
+          <a href="/programs" class="btn btn--dark">Explore Our Programs</a>
+          <a href="/contact" class="btn btn--dark" style="margin-left:16px">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</Layout>
+
+<style>
+  /* ── Hero ─────────────────────────────────────────────── */
+  .about-hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-hero__blob {
+    position: absolute;
+    right: -120px;
+    top: -90px;
+    width: 520px;
+    height: 520px;
+    background: var(--bg-alt);
+    border-radius: 50% 50% 46% 54% / 52% 44% 56% 48%;
+  }
+
+  .about-hero__circle {
+    position: absolute;
+    right: 120px;
+    top: 150px;
+    width: 220px;
+    height: 220px;
+    border: 1px solid var(--accent-warm);
+    border-radius: 50%;
+  }
+
+  .about-hero__content {
+    position: relative;
+    padding-top: 140px;
+    padding-bottom: 110px;
+  }
+
+  .about-hero__h1 {
+    font-family: var(--font-serif);
+    font-size: 64px;
+    margin: 0;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    max-width: 680px;
+  }
+
+  .about-hero__sub {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin: 38px 0 0;
+    text-wrap: pretty;
+  }
+
+  /* ── Story ───────────────────────────────────────────── */
+  .story {
+    padding-top: 120px;
+    padding-bottom: 120px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 96px;
+    align-items: start;
+  }
+
+  .story__heading {
+    font-family: var(--font-serif);
+    font-size: 40px;
+    margin: 0;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .story__para {
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin: 0 0 22px;
+    text-wrap: pretty;
+  }
+
+  .story__para:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── Vision & Mission ────────────────────────────────── */
+  .vm-section {
+    background: var(--bg-alt);
+  }
+
+  .vm {
+    padding-top: 120px;
+    padding-bottom: 120px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .vm__col--left {
+    padding-right: 80px;
+    border-right: 1px solid var(--divider);
+  }
+
+  .vm__col--right {
+    padding-left: 80px;
+  }
+
+  .vm__h2 {
+    font-family: var(--font-serif);
+    font-size: 38px;
+    line-height: 1.25;
+    margin: 0 0 26px;
+    letter-spacing: -0.01em;
+  }
+
+  .vm__body {
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .mission-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .mission-list__item {
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 14px 0 14px 24px;
+    border-bottom: 1px solid var(--divider);
+    color: var(--text-muted);
+    position: relative;
+  }
+
+  .mission-list__item:first-child {
+    border-top: 1px solid var(--divider);
+  }
+
+  .mission-list__item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 22px;
+    width: 8px;
+    height: 1px;
+    background: var(--accent-warm);
+  }
+
+  /* ── Philosophy ──────────────────────────────────────── */
+  .philosophy-section {
+    background: var(--bg);
+  }
+
+  .philosophy__heading {
+    font-family: var(--font-serif);
+    font-size: 46px;
+    margin: 0;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .philosophy__intro {
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 24px auto 64px;
+    text-align: center;
+    text-wrap: pretty;
+  }
+
+  .philosophy-pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px;
+  }
+
+  .philosophy-pillar {
+    border-top: 2px solid var(--accent-warm);
+    padding-top: 28px;
+  }
+
+  .philosophy-pillar__title {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .philosophy-pillar__body {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .philosophy__tagline {
+    font-size: 12px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--accent-brown);
+    margin: 64px 0 0;
+    text-align: center;
+  }
+
+  /* ── Approach ────────────────────────────────────────── */
+  .approach-about__inner {
+    padding-top: 120px;
+    padding-bottom: 120px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 96px;
+    align-items: start;
+  }
+
+  .approach-about__heading {
+    font-family: var(--font-serif);
+    font-size: 40px;
+    margin: 0;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .approach-about__body {
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin: 0 0 22px;
+    text-wrap: pretty;
+  }
+
+  .approach-about__body:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── What Makes Us Different ─────────────────────────── */
+  .diff-section {
+    background: var(--bg-alt);
+  }
+
+  .diff__heading {
+    font-family: var(--font-serif);
+    font-size: 46px;
+    margin: 0 0 64px;
+    letter-spacing: -0.01em;
+    text-align: center;
+    line-height: 1.15;
+  }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+  }
+
+  .diff-card {
+    padding: 44px 36px;
+  }
+
+  /* Last two cards span remaining space on 3-col grid */
+  .diff-card:nth-child(4) {
+    grid-column: 1 / 2;
+  }
+
+  .diff-card__title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+  }
+
+  .diff-card__body {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* ── Journey ─────────────────────────────────────────── */
+  .journey {
+    background: var(--bg);
+  }
+
+  .journey__h2 {
+    font-family: var(--font-serif);
+    font-size: 46px;
+    margin: 0 0 70px;
+    letter-spacing: -0.01em;
+  }
+
+  .journey__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .journey__row {
+    --rail: 56px;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--rail) 1fr;
+    gap: 40px;
+    padding-bottom: 56px;
+  }
+
+  .journey__row:last-child {
+    padding-bottom: 0;
+  }
+
+  /* Connector from this node down to the next one */
+  .journey__row::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--rail) / 2);
+    top: 17px;
+    bottom: -17px;
+    width: 1px;
+    background: var(--divider);
+  }
+
+  .journey__row:last-child::before {
+    display: none;
+  }
+
+  .journey__node {
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    width: 13px;
+    height: 13px;
+    margin-top: 11px;
+    border: 1px solid var(--accent-warm);
+    background: var(--bg);
+    transform: rotate(45deg);
+    transition: background 180ms ease;
+  }
+
+  .journey__row:hover .journey__node,
+  .journey__row:last-child .journey__node {
+    background: var(--accent-warm);
+  }
+
+  .journey__title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    margin: 0 0 10px;
+  }
+
+  .journey__body {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    margin: 0;
+    max-width: 620px;
+  }
+
+  /* ── Director ────────────────────────────────────────── */
+  .director-section {
+    background: var(--bg-alt);
+  }
+
+  .director__inner {
+    padding-top: 120px;
+    padding-bottom: 120px;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: stretch;
+  }
+
+  .director__image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+  }
+
+  .director__photo {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .director__image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--surface-image);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-brown);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .director__name {
+    font-family: var(--font-serif);
+    font-size: 40px;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .director__role {
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-brown);
+    margin: 0 0 4px;
+  }
+
+  .director__quals {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0 0 28px;
+  }
+
+  .director__bio {
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin: 0 0 18px;
+    text-wrap: pretty;
+  }
+
+  .director__bio:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── Values ──────────────────────────────────────────── */
+  .values-section {
+    background: var(--bg);
+  }
+
+  .values__heading {
+    font-family: var(--font-serif);
+    font-size: 46px;
+    margin: 0 0 64px;
+    letter-spacing: -0.01em;
+    text-align: center;
+    line-height: 1.15;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+  }
+
+  .values-card {
+    padding: 44px 36px;
+  }
+
+  .values-card__title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+  }
+
+  .values-card__body {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* ── Commitment ──────────────────────────────────────── */
+  .commitment-section {
+    background: var(--bg-dark);
+    color: var(--bg);
+  }
+
+  .commitment__inner {
+    padding-top: 120px;
+    padding-bottom: 120px;
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .commitment__heading {
+    font-family: var(--font-serif);
+    font-size: 44px;
+    margin: 0;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+
+  .commitment__body {
+    font-size: 18px;
+    line-height: 1.85;
+    color: var(--text-on-dark);
+    margin: 28px 0 0;
+    text-wrap: pretty;
+  }
+
+  .commitment__pillars {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    margin: 48px 0 0;
+  }
+
+  /* ── CTA ─────────────────────────────────────────────── */
+  .cta__h2 {
+    font-family: var(--font-serif);
+    font-size: 52px;
+    margin: 0;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+
+  .cta__body {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--text-on-dark);
+    max-width: 580px;
+    margin: 30px auto 52px;
+  }
+
+  .cta__buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ── Responsive ──────────────────────────────────────── */
+
+  @media (max-width: 1200px) {
+    .about-hero__h1 {
+      font-size: 52px;
+    }
+
+    .philosophy__heading,
+    .diff__heading,
+    .values__heading,
+    .journey__h2 {
+      font-size: 38px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .about-hero__content {
+      padding-top: 100px;
+      padding-bottom: 80px;
+    }
+
+    .about-hero__h1 {
+      font-size: 36px;
+    }
+
+    .about-hero__blob,
+    .about-hero__circle {
+      display: none;
+    }
+
+    .story {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+
+    .story__heading {
+      font-size: 30px;
+    }
+
+    .vm {
+      grid-template-columns: 1fr;
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+
+    .vm__col--left {
+      padding-right: 0;
+      border-right: none;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .vm__col--right {
+      padding-left: 0;
+      padding-top: 48px;
+    }
+
+    .vm__h2 {
+      font-size: 28px;
+    }
+
+    .philosophy__heading,
+    .diff__heading,
+    .values__heading,
+    .journey__h2 {
+      font-size: 30px;
+    }
+
+    .philosophy-pillars {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .approach-about__inner {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+
+    .approach-about__heading {
+      font-size: 30px;
+    }
+
+    .diff-grid,
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .journey__row {
+      --rail: 24px;
+      gap: 20px;
+      padding-bottom: 40px;
+    }
+
+    .director__inner {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+
+    .director__image {
+      max-width: 320px;
+      height: auto;
+    }
+
+    .director__photo,
+    .director__image-placeholder {
+      height: auto;
+      aspect-ratio: 3 / 4;
+    }
+
+    .director__name {
+      font-size: 30px;
+    }
+
+    .commitment__heading {
+      font-size: 30px;
+    }
+
+    .cta__h2 {
+      font-size: 36px;
+    }
+
+    .cta__buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cta__buttons .btn + .btn {
+      margin-left: 0 !important;
+    }
+  }
+</style>

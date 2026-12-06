@@ -1,0 +1,221 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import { getImages } from '../lib/media';
+
+// Fetch all gallery photos (supports direct files and any nested folders)
+const galleryImages = getImages('gallery', true);
+---
+
+<Layout title="Gallery — Pragati Vidyapeeth" activePage="/gallery">
+  <main>
+    <!-- Header -->
+    <section class="gallery-hero divider-bottom">
+      <div class="container" style="padding-top:130px;padding-bottom:100px">
+        <p class="eyebrow" style="margin-bottom:28px">Campus &amp; Community</p>
+        <h1 class="gallery-hero__h1">Life at Pragati Vidyapeeth</h1>
+        <p class="gallery-hero__sub">
+          A glimpse into our campus, classrooms, student activities, and moments of discovery across our learning pathways.
+        </p>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+      <div class="container" style="padding-top:90px;padding-bottom:120px">
+        {galleryImages.length > 0 ? (
+          <div class="gallery-masonry">
+            {galleryImages.map((img, i) => (
+              <figure class="gallery-card">
+                <Image
+                  src={img}
+                  alt="Pragati Vidyapeeth campus moment"
+                  widths={[400, 720, 1080]}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  loading={i < 3 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  class="gallery-card__img"
+                />
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <div class="gallery-empty">
+            <div class="gallery-empty__icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+            </div>
+            <h2 class="gallery-empty__title">Gallery Coming Soon</h2>
+            <p class="gallery-empty__sub">
+              Photos of campus life, student activities, and learning moments will appear here.
+            </p>
+            <p class="gallery-empty__note">
+              To add photos, simply place your image files into <code>src/assets/media/gallery/</code>.
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="divider-top" style="background:var(--bg-alt)">
+      <div class="container" style="padding-top:110px;padding-bottom:110px;text-align:center">
+        <p class="eyebrow" style="margin-bottom:24px">Visit Us</p>
+        <h2 class="gallery-cta__h2">Experience Pragati in Person</h2>
+        <p class="gallery-cta__body">
+          We welcome parents and students to visit our campus, meet our faculty, and discover the right learning pathway.
+        </p>
+        <div style="margin-top:36px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap">
+          <a href="/admissions" class="btn btn--dark">Admissions Enquiry</a>
+          <a href="/contact" class="btn btn--outline">Contact Campus</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .gallery-hero__h1 {
+    font-family: var(--font-serif);
+    font-size: 72px;
+    line-height: 1.05;
+    margin: 0 0 24px;
+    letter-spacing: -0.015em;
+  }
+
+  .gallery-hero__sub {
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 680px;
+    margin: 0;
+  }
+
+  /* Masonry Grid — seamlessly aligns photos of varying dimensions */
+  .gallery-masonry {
+    column-count: 3;
+    column-gap: 32px;
+  }
+
+  .gallery-card {
+    margin: 0 0 32px;
+    break-inside: avoid;
+    background: var(--surface-image);
+    border: 1px solid var(--divider-soft);
+    overflow: hidden;
+    transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+  }
+
+  .gallery-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--divider);
+    box-shadow: 0 16px 32px rgba(44, 36, 22, 0.08);
+  }
+
+  .gallery-card__img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: transform 380ms ease;
+  }
+
+  .gallery-card:hover .gallery-card__img {
+    transform: scale(1.02);
+  }
+
+  /* Empty State */
+  .gallery-empty {
+    text-align: center;
+    padding: 90px 32px;
+    max-width: 580px;
+    margin: 0 auto;
+    border: 1px dashed var(--divider);
+    background: var(--bg-alt);
+  }
+
+  .gallery-empty__icon {
+    color: var(--accent-brown);
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+  .gallery-empty__title {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    margin: 0 0 12px;
+  }
+
+  .gallery-empty__sub {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin: 0 0 16px;
+  }
+
+  .gallery-empty__note {
+    font-size: 13px;
+    color: var(--accent-brown);
+    margin: 0;
+  }
+
+  .gallery-empty__note code {
+    background: rgba(44, 36, 22, 0.06);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: monospace;
+  }
+
+  /* CTA */
+  .gallery-cta__h2 {
+    font-family: var(--font-serif);
+    font-size: 46px;
+    margin: 0 0 18px;
+    letter-spacing: -0.01em;
+  }
+
+  .gallery-cta__body {
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 1024px) {
+    .gallery-hero__h1 {
+      font-size: 54px;
+    }
+
+    .gallery-masonry {
+      column-count: 2;
+      column-gap: 24px;
+    }
+
+    .gallery-card {
+      margin-bottom: 24px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gallery-hero__h1 {
+      font-size: 40px;
+    }
+
+    .gallery-hero__sub {
+      font-size: 17px;
+    }
+
+    .gallery-masonry {
+      column-count: 1;
+      column-gap: 0;
+    }
+
+    .gallery-cta__h2 {
+      font-size: 32px;
+    }
+  }
+</style>

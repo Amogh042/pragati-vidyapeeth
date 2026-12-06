@@ -1,0 +1,158 @@
+---
+import { navItems } from '../data/content';
+---
+
+<footer class="footer">
+  <div class="footer__grid container">
+    <div class="footer__about">
+      <p class="footer__name">Pragati Vidyapeeth</p>
+      <p class="footer__tagline">From First Steps to Future Success.</p>
+      <p class="footer__values">Learning &bull; Growing &bull; Achieving</p>
+    </div>
+    <div>
+      <p class="footer__heading">Navigate</p>
+      <div class="footer__links">
+        {navItems.map(item => (
+          <a href={item.href} class="footer__link">{item.label}</a>
+        ))}
+      </div>
+    </div>
+    <div>
+      <p class="footer__heading">Contact</p>
+      <div class="footer__contact">
+        <span>14 Nandi Layout, Vidyanagar<br />Bengaluru 560 097</span>
+        <span>+91 80 4123 8800</span>
+        <span>hello@pragativp.edu.in</span>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer__bottom">
+      <span>&copy; 2026 Pragati Vidyapeeth</span>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="/terms" class="footer__legal-link">Terms &amp; Conditions</a>
+        <span class="footer__legal-sep" aria-hidden="true">&bull;</span>
+        <a href="/privacy" class="footer__legal-link">Privacy Policy</a>
+      </nav>
+      <span>Bengaluru, India</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--divider);
+    background: var(--bg);
+  }
+
+  .footer__grid {
+    padding-top: 96px;
+    padding-bottom: 56px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 72px;
+  }
+
+  .footer__name {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    margin: 0 0 14px;
+  }
+
+  .footer__tagline {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin: 0;
+    max-width: 280px;
+  }
+
+  .footer__values {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-brown);
+    margin: 26px 0 0;
+  }
+
+  .footer__heading {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-brown);
+    margin: 0 0 24px;
+  }
+
+  .footer__links {
+    display: grid;
+    gap: 14px;
+  }
+
+  .footer__link {
+    font-size: 16px;
+    width: fit-content;
+    border-bottom: 1px solid transparent;
+    transition: color 180ms ease, border-color 180ms ease;
+  }
+
+  .footer__link:hover {
+    color: var(--accent-green);
+    border-bottom-color: var(--accent-green);
+  }
+
+  .footer__contact {
+    display: grid;
+    gap: 14px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .footer__bottom {
+    border-top: 1px solid var(--divider);
+    padding-top: 26px;
+    padding-bottom: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--accent-brown);
+  }
+
+  .footer__legal {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .footer__legal-link {
+    color: var(--accent-brown);
+    border-bottom: 1px solid transparent;
+    transition: color 180ms ease, border-color 180ms ease;
+  }
+
+  .footer__legal-link:hover {
+    color: var(--accent-green);
+    border-bottom-color: var(--accent-green);
+  }
+
+  .footer__legal-sep {
+    opacity: 0.6;
+  }
+
+  @media (max-width: 900px) {
+    .footer__grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+      padding-top: 64px;
+      padding-bottom: 40px;
+    }
+
+    .footer__bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+</style>

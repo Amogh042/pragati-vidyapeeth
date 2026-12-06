@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { termsSections, legalUpdated, contactBlocks } from '../data/content';
+
+const email = contactBlocks.find(b => b.label === 'Email')?.value;
+const campus = contactBlocks.find(b => b.label === 'Campus')?.value;
+---
+
+<Layout title="Terms & Conditions — Pragati Vidyapeeth">
+  <main>
+    <section class="divider-bottom">
+      <div class="container legal-hero">
+        <p class="eyebrow" style="margin-bottom:24px">Legal</p>
+        <h1 class="legal-hero__h1">Terms &amp; Conditions</h1>
+        <p class="legal-hero__meta">Last updated: {legalUpdated}</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container legal-body">
+        {termsSections.map((s, i) => (
+          <div class="legal-block">
+            <h2 class="legal-block__h2"><span class="legal-block__num">{String(i + 1).padStart(2, '0')}</span>{s.heading}</h2>
+            {s.body.map(p => <p class="legal-block__p">{p}</p>)}
+          </div>
+        ))}
+        <div class="legal-block">
+          <h2 class="legal-block__h2"><span class="legal-block__num">{String(termsSections.length + 1).padStart(2, '0')}</span>Contact</h2>
+          <p class="legal-block__p">For any questions about these Terms &amp; Conditions, contact us at {email} or visit us at {campus}.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .legal-hero {
+    padding-top: 130px;
+    padding-bottom: 80px;
+  }
+
+  .legal-hero__h1 {
+    font-family: var(--font-serif);
+    font-size: 64px;
+    margin: 0;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .legal-hero__meta {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-brown);
+    margin: 28px 0 0;
+  }
+
+  .legal-body {
+    max-width: var(--max-w-prose);
+    padding-top: 90px;
+    padding-bottom: 120px;
+  }
+
+  .legal-block {
+    padding: 36px 0;
+    border-top: 1px solid var(--divider);
+  }
+
+  .legal-block:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .legal-block__h2 {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    margin: 0 0 18px;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+  }
+
+  .legal-block__num {
+    font-size: 16px;
+    color: var(--accent-warm);
+  }
+
+  .legal-block__p {
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin: 0 0 16px;
+    text-wrap: pretty;
+  }
+
+  .legal-block__p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 900px) {
+    .legal-hero {
+      padding-top: 100px;
+      padding-bottom: 56px;
+    }
+
+    .legal-hero__h1 {
+      font-size: 40px;
+    }
+
+    .legal-body {
+      padding-top: 60px;
+      padding-bottom: 80px;
+    }
+
+    .legal-block__h2 {
+      font-size: 23px;
+    }
+  }
+</style>
