@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { navItems } from '../data/content';
+import logo from '../assets/media/hero/pragati-vidyapeeth-logo.png';
 
 interface Props {
   activePage?: string;
@@ -11,6 +13,7 @@ const { activePage = '' } = Astro.props;
 <header class="header">
   <div class="header__inner">
     <a href="/" class="header__brand">
+      <Image src={logo} alt="Pragati Vidyapeeth" class="header__logo" width={160} densities={[1.5, 2]} />
       <span class="header__wordmark">Pragati Vidyapeeth</span>
       <span class="header__est">Est. 2013</span>
     </a>
@@ -54,8 +57,8 @@ const { activePage = '' } = Astro.props;
 
   .header__brand {
     display: flex;
-    align-items: baseline;
-    gap: 14px;
+    align-items: center;
+    gap: 12px;
     text-decoration: none;
     color: var(--text);
     flex-shrink: 0;
@@ -63,6 +66,12 @@ const { activePage = '' } = Astro.props;
 
   .header__brand:hover {
     color: var(--text);
+  }
+
+  .header__logo {
+    height: 40px;
+    width: auto;
+    display: block;
   }
 
   .header__wordmark {
@@ -125,6 +134,10 @@ const { activePage = '' } = Astro.props;
   @media (max-width: 900px) {
     .header__toggle {
       display: flex;
+    }
+
+    .header__logo {
+      height: 34px;
     }
 
     .header__nav {
